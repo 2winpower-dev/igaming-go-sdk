@@ -6,12 +6,12 @@ calculations, and country compliance reports.
 
 ## Installation
 
-The SDK has yet to be published. The minimum compatible toolchain is Go 1.25.0.
+The minimum compatible toolchain is Go 1.25.0.
 For production, use the latest patch of an [actively supported Go release].
-Once the vanity module and version are published:
+To install the SDK:
 
 ```sh
-go get go.2wpower.com/igaming@v1.0.0
+go get go.2wpower.com/igaming@v1.0.1
 ```
 
 [actively supported Go release]: https://go.dev/doc/devel/release#policy
