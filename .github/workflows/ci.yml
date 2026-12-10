@@ -1,0 +1,74 @@
+name: Go CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  GOTOOLCHAIN: local
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go: ['1.25.0', '1.25.x', '1.26.x', '1.27.x']
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version: ${{ matrix.go }}
+          check-latest: true
+          cache: false
+      - name: Verify toolchain
+        env:
+          EXPECTED_GO: ${{ matrix.go }}
+        run: |
+          go version
+          if [[ "$EXPECTED_GO" == '1.25.0' ]]; then
+            test "$(go env GOVERSION)" = "go$EXPECTED_GO"
+          fi
+      - name: Check formatting
+        run: |
+          unformatted="$(git ls-files -z -- '*.go' | xargs -0 -r gofmt -l)"
+          test -z "$unformatted" || { printf '%s\n' "$unformatted"; exit 1; }
+      - run: go vet ./...
+      - run: go test ./...
+      - run: go test -race ./...
+      - run: go test -cover ./...
+      - name: Verify response schemas against OpenAPI
+        if: matrix.go == '1.25.0'
+        env:
+          IGAMING_OPENAPI_CHECK: openapi.yaml
+        run: |
+          python3 -m venv "$RUNNER_TEMP/igaming-contract"
+          export PATH="$RUNNER_TEMP/igaming-contract/bin:$PATH"
+          python -m pip install -r tools/requirements.txt
+          go test -run '^TestOpenAPIResponseSchemas$' -count=1 ./...
+
+  vulnerabilities:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version: 'stable'
+          check-latest: true
+          cache: false
+      - name: Check known Go vulnerabilities
+        env:
+          GOBIN: ${{ runner.temp }}/govulncheck-bin
+        run: |
+          go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+          "$GOBIN/govulncheck" ./...

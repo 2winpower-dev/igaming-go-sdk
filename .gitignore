@@ -1,0 +1,25 @@
+# Go
+/.go-cache/
+*.test
+*.test.exe
+coverage.out
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Windows and macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
