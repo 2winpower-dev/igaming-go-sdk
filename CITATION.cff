@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+title: "igaming-go-sdk: Go SDK for the 2WinPower iGaming Reference API"
+message: "If you use this software or API client in research or analytics workflows, please cite it using these metadata."
+type: software
+authors:
+  - name: "2WinPower Engineering Team"
+    email: "dev@2wpower.com"
+    website: "https://2wpower.com"
+abstract: >-
+  Go SDK for the public 2WinPower iGaming Reference API, implemented
+  using the Go standard library without third-party dependencies.
+  Provides programmatic access to jurisdiction profiles, provider
+  records, game catalogs, game search, theoretical wagering
+  calculations, and country-level compliance reports.
+  Calculations are performed by the remote API. Regulatory
+  information and calculation results are informational and
+  require independent verification.
+version: "1.0.1"
+date-released: "2026-12-10"
+license: MIT
+url: "https://go.2wpower.com/"
+repository-code: "https://github.com/2winpower-dev/igaming-go-sdk"
+repository-artifact: "https://pkg.go.dev/go.2wpower.com/igaming@v1.0.1"
+keywords:
+  - igaming
+  - regtech
+  - compliance
+  - payments
+  - open-data
+  - go-sdk
+  - rest-api
+  - wagering
+  - expected-value
+  - regulatory-data
